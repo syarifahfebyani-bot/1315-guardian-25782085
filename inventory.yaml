@@ -1,0 +1,30 @@
+all:
+  children:
+    routers:
+      hosts:
+        R1-085:
+          ansible_host: 192.168.85.10
+
+    switches:
+      hosts:
+        CORE-085:
+          ansible_host: 192.168.85.40
+        S1-085:
+          ansible_host: 192.168.85.36
+        S2-085:
+          ansible_host: 192.168.85.34
+        S3-085:
+          ansible_host: 192.168.85.38
+        S4-085:
+          ansible_host: 192.168.85.39
+        S5-085:
+          ansible_host: 192.168.85.37
+
+  vars:
+    ansible_user: feby
+    ansible_password: "12345"
+    ansible_connection: ansible.netcommon.network_cli
+    ansible_network_os: cisco.ios.ios
+    ansible_become: yes
+    ansible_become_method: enable
+    ansible_become_password: "12345"
